@@ -77,7 +77,7 @@ static const char *s_pChunkModelName[CHOPPER_MAX_CHUNKS] =
 
 
 #define CHOPPER_MAX_SPEED			(60 * 17.6f)
-#define CHOPPER_MAX_FIRING_SPEED	250.0f
+#define CHOPPER_MAX_FIRING_SPEED	150.0f
 #define CHOPPER_MAX_GUN_DIST		2000.0f
 
 #define CHOPPER_ACCEL_RATE			500
