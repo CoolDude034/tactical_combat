@@ -120,6 +120,9 @@ void CBaseNPCMaker::Spawn( void )
 
 	SetSolid( SOLID_NONE );
 	m_nLiveChildren		= 0;
+	m_nMaxNumNPCs		= 26;
+	m_nMaxLiveChildren	= 8;
+	m_flSpawnFrequency	= 0.5f;
 	Precache();
 
 	// If I can make an infinite number of NPC, force them to fade
