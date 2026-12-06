@@ -143,12 +143,17 @@ else if ( IsOTA() )
 
 	function Precache()
 	{
-		if ( startswith(GetMapName(), "d2_coast_") )
+		if ( startswith(GetMapName(), "d2_coast_") && GetMapName() != "d2_coast_12" )
 		{
 			//PrecacheModel("models/combine_soldier_wasteland.mdl", true)
 			//self.SetModel("models/combine_soldier_wasteland.mdl")
 			PrecacheModel("models/combine_soldier.mdl", true)
 			self.SetModel("models/combine_soldier.mdl")
+		}
+		else if ( startswith(GetMapName(), "d2_prison_") || GetMapName() == "d2_coast_12" )
+		{
+			PrecacheModel("models/combine_soldier_prisonguard.mdl", true)
+			self.SetModel("models/combine_soldier_prisonguard.mdl")
 		}
 		else
 		{
@@ -179,7 +184,7 @@ function OnPostSpawn()
 		//EntFireByHandle(self, "ChangeWeapon", "weapon_mp5", 0.00, null, null)
 	}
 	
-	if ( startswith(self.GetName(), "soldier_harrasser_") )
+	if ( startswith(self.GetName(), "npc_combine_stationary_") )
 	{
 		self.CapabilitiesRemove(bits_CAP_MOVE_GROUND)
 	}

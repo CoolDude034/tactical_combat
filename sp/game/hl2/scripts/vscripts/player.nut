@@ -7,3 +7,7 @@ function PlayerRunCommand()
 		command.SetUpMove(command.GetUpMove() * 0.1)
 	}
 }
+
+Globals.SetState( Globals.GetIndex("antlion_allied"), 0 )
+Globals.SetState( Globals.GetIndex("gordon_precriminal"), 0 )
+Globals.SetState( Globals.GetIndex("gordon_invulnerable"), 0 )
