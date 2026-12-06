@@ -80,6 +80,7 @@ ConVar	npc_citizen_squad_secondary_toggle_use_button("npc_citizen_squad_toggle_u
 ConVar	npc_citizen_squad_secondary_toggle_use_always( "npc_citizen_squad_secondary_toggle_use_always", "0", FCVAR_NONE, "Allows all citizens not strictly stuck to the player's squad to be toggled via Alt + E." );
 #endif
 
+ConVar npc_citizen_rebels_are_hostile( "npc_citizen_rebels_are_hostile", "0" );
 
 ConVar	npc_citizen_dont_precache_all( "npc_citizen_dont_precache_all", "0" );
 
@@ -992,6 +993,8 @@ Class_T	CNPC_Citizen::Classify()
 {
 	if (m_bConsideredCombine)
 		return CLASS_COMBINE;
+	if (npc_citizen_rebels_are_hostile.GetBool() && m_Type == CT_REBEL)
+		return CLASS_CITIZEN_REBEL;
 	if (GlobalEntity_GetState("gordon_precriminal") == GLOBAL_ON)
 		return CLASS_CITIZEN_PASSIVE;
 	if (GlobalEntity_GetState("citizens_passive") == GLOBAL_ON)
