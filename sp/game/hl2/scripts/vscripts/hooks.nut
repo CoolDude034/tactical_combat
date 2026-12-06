@@ -11,6 +11,10 @@ Hooks.Add( this, "OnEntityCreated", function(ent)
 		return
 	
 	local newScriptPath = "entities/" + ent.GetClassname()
+	if ( ent.GetClassname() == "npc_metropolice" || ent.GetClassname() == "npc_combine_s" )
+	{
+		newScriptPath = "entities/base_combine"
+	}
 	local oldScriptPath = NetProps.GetPropString(ent, "m_iszVScripts");
 	if ( oldScriptPath.len() == 0 ) {
 		NetProps.SetPropString( ent, "m_iszVScripts", newScriptPath );
