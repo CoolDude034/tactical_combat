@@ -1,0 +1,15 @@
+"Entities"
+{
+	create
+	{
+		logic_relay
+		{
+			targetname "logic_open_doors"
+			spawnflags "1"
+			connections
+			{
+				OnTrigger "combine_door,SetAnimation,Open,0,-1"
+			}
+		}
+	}
+{
