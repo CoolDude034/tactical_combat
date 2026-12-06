@@ -25,6 +25,12 @@ static const char *s_pBlockedCheckContext = "BlockedCheckContext";
 
 ConVar g_debug_antlionmaker( "g_debug_antlionmaker", "0", FCVAR_CHEAT );
 
+ConVar antlion_maker_pool( "antlion_maker_pool", "25" );
+ConVar antlion_maker_max_pool( "antlion_maker_max_pool", "60" );
+ConVar antlion_maker_pool_regen_amount( "antlion_maker_pool_regen_amount", "5" );
+ConVar antlion_maker_pool_regen_time( "antlion_maker_pool_regen_time", "0.5" );
+ConVar antlion_maker_pool_workerspawnrate( "antlion_maker_pool_workerspawnrate", "0.5" );
+
 
 #define ANTLION_MAKER_PLAYER_DETECT_RADIUS	512
 #define ANTLION_MAKER_BLOCKED_MASS			250.0f		// half the weight of a car
@@ -188,10 +194,11 @@ CAntlionTemplateMaker::CAntlionTemplateMaker( void )
 	m_flBlockedBumpTime = 0.0f;
 
 	// Override these on entity creation, because we want to ignore map designer values
-	m_iPool = 25;
-	m_iMaxPool = 60;
-	m_iPoolRegenAmount = 5;
-	m_flPoolRegenTime = 0.5f;
+	m_iPool = antlion_maker_pool.GetInt();
+	m_iMaxPool = antlion_maker_max_pool.GetInt();
+	m_iPoolRegenAmount = antlion_maker_pool_regen_amount.GetInt();
+	m_flPoolRegenTime = antlion_maker_pool_regen_time.GetFloat();
+	m_flWorkerSpawnRate = antlion_maker_pool_workerspawnrate.GetFloat();
 }
 
 //-----------------------------------------------------------------------------
