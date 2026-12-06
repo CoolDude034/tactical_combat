@@ -31,6 +31,7 @@ static void DispatchActivate( CBaseEntity *pEntity )
 }
 
 ConVar ai_inhibit_spawners( "ai_inhibit_spawners", "0", FCVAR_CHEAT );
+ConVar ai_maximum_response( "ai_maximum_response", "1" );
 
 
 LINK_ENTITY_TO_CLASS( info_npc_spawn_destination, CNPCSpawnDestination );
@@ -120,9 +121,12 @@ void CBaseNPCMaker::Spawn( void )
 
 	SetSolid( SOLID_NONE );
 	m_nLiveChildren		= 0;
-	m_nMaxNumNPCs		= 26;
-	m_nMaxLiveChildren	= 8;
-	m_flSpawnFrequency	= 0.5f;
+	if ( ai_maximum_response.GetBool() )
+	{
+		m_nMaxNumNPCs		= 10;
+		m_nMaxLiveChildren	= 8;
+		m_flSpawnFrequency	= 0.5f;
+	}
 	Precache();
 
 	// If I can make an infinite number of NPC, force them to fade
@@ -130,6 +134,9 @@ void CBaseNPCMaker::Spawn( void )
 	{
 		m_spawnflags |= SF_NPCMAKER_FADE;
 	}
+
+	// Always hide from player's view
+	m_spawnflags |= SF_NPCMAKER_HIDEFROMPLAYER;
 
 	//Start on?
 	if ( m_bDisabled == false )
