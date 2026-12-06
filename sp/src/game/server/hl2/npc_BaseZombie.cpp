@@ -83,7 +83,7 @@ envelopePoint_t envDefaultZombieMoanVolume[] =
 
 // if the zombie doesn't find anything closer than this, it doesn't swat.
 #define ZOMBIE_FARTHEST_PHYSICS_OBJECT	40.0*12.0
-#define ZOMBIE_PHYSICS_SEARCH_DEPTH	100
+#define ZOMBIE_PHYSICS_SEARCH_DEPTH	150
 
 // Don't swat objects unless player is closer than this.
 #define ZOMBIE_PLAYER_MAX_SWAT_DIST		1000
@@ -100,7 +100,7 @@ envelopePoint_t envDefaultZombieMoanVolume[] =
 
 //
 // The heaviest physics object that a zombie should try to swat. (kg)
-#define ZOMBIE_MAX_PHYSOBJ_MASS		60
+#define ZOMBIE_MAX_PHYSOBJ_MASS		80
 
 //
 // Zombie tries to get this close to a physics object's origin to swat it
