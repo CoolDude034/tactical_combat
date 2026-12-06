@@ -186,6 +186,12 @@ CAntlionTemplateMaker::CAntlionTemplateMaker( void )
 	m_nChildMoveState = ANTLION_MOVE_FREE;
 	m_iSkinCount = 0;
 	m_flBlockedBumpTime = 0.0f;
+
+	// Override these on entity creation, because we want to ignore map designer values
+	m_iPool = 25;
+	m_iMaxPool = 60;
+	m_iPoolRegenAmount = 5;
+	m_flPoolRegenTime = 0.5f;
 }
 
 //-----------------------------------------------------------------------------
