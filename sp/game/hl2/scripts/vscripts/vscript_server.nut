@@ -5,6 +5,10 @@
 //
 //=============================================================================
 
+IncludeScript("globals")
+IncludeScript("global_entities")
+IncludeScript("hooks")
+
 function GetModName()
 {
 	return Mapbase.GetModName()
