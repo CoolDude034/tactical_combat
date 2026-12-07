@@ -31,7 +31,10 @@ static void DispatchActivate( CBaseEntity *pEntity )
 }
 
 ConVar ai_inhibit_spawners( "ai_inhibit_spawners", "0", FCVAR_CHEAT );
-ConVar ai_maximum_response( "ai_maximum_response", "1" );
+ConVar ai_enable_monstermaker_tweaks( "ai_enable_monstermaker_tweaks", "1" );
+ConVar ai_max_npc_count( "ai_max_npc_count", "1" );
+ConVar ai_max_npc_cap( "ai_max_npc_cap", "5" );
+ConVar ai_max_npc_spawn_freq( "ai_max_npc_spawn_freq", "0.5" );
 
 
 LINK_ENTITY_TO_CLASS( info_npc_spawn_destination, CNPCSpawnDestination );
@@ -121,11 +124,14 @@ void CBaseNPCMaker::Spawn( void )
 
 	SetSolid( SOLID_NONE );
 	m_nLiveChildren		= 0;
-	if ( ai_maximum_response.GetBool() )
+	if ( ai_enable_monstermaker_tweaks.GetBool() )
 	{
-		m_nMaxNumNPCs		= 10;
-		m_nMaxLiveChildren	= 8;
-		m_flSpawnFrequency	= 0.5f;
+		m_nMaxNumNPCs		= ai_max_npc_count.GetInt();
+		m_nMaxLiveChildren	= ai_max_npc_cap.GetInt();
+		m_flSpawnFrequency	= ai_max_npc_spawn_freq.GetFloat();
+
+		// Always hide from player's view
+		m_spawnflags |= SF_NPCMAKER_HIDEFROMPLAYER;
 	}
 	Precache();
 
@@ -134,9 +140,6 @@ void CBaseNPCMaker::Spawn( void )
 	{
 		m_spawnflags |= SF_NPCMAKER_FADE;
 	}
-
-	// Always hide from player's view
-	m_spawnflags |= SF_NPCMAKER_HIDEFROMPLAYER;
 
 	//Start on?
 	if ( m_bDisabled == false )
